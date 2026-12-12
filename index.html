@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXORA | Smart Workspace</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<section id="loginPage" class="login-page">
+  <div class="login-card">
+    <div class="brand-logo">✦</div>
+    <h1>NEXORA<span>.</span></h1>
+    <p>Welcome to your smart workspace</p>
+
+    <form id="loginForm">
+      <label>Your Name</label>
+      <input type="text" id="loginName" placeholder="Enter your name" required>
+
+      <label>Email Address</label>
+      <input type="email" id="loginEmail" placeholder="Enter your email" required>
+
+      <button type="submit" class="gradient-btn">Enter Workspace →</button>
+    </form>
+    <small>Smart work. Better progress.</small>
+  </div>
+</section>
+
+<!-- MAIN APPLICATION -->
+<div id="app" class="app hidden">
+
+  <!-- TOP NAVBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">✦</div>
+      <div>
+        <h2>NEXORA<span>.</span></h2>
+        <small>SMART WORKSPACE</small>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <span id="currentDate"></span>
+      <button id="profileButton" class="profile-btn">
+        <span id="topAvatar">U</span>
+        <span>
+          <strong id="topName">Workspace User</strong>
+          <small>Team member</small>
+        </span>
+      </button>
+      <button id="logoutButton" class="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <p class="menu-label">WORKSPACE MENU</p>
+
+      <button class="nav active" data-page="overview">▣ Overview</button>
+      <button class="nav" data-page="board">▦ Task Board</button>
+      <button class="nav" data-page="projects">◇ Projects</button>
+      <button class="nav" data-page="ai">✧ AI Task Assistant <span>NEW</span></button>
+      <button class="nav" data-page="workload">◉ Team Workload</button>
+      <button class="nav" data-page="discussion">☷ Discussion Room</button>
+      <button class="nav" data-page="achievements">♛ Achievements</button>
+      <button class="nav" data-page="analytics">▥ Analytics</button>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- OVERVIEW PAGE -->
+      <section id="overviewPage" class="page">
+
+        <div class="hero">
+          <div>
+            <small>YOUR AI-POWERED PRODUCTIVITY SPACE</small>
+            <h1>Build ideas into<br><span>real progress.</span> ✦</h1>
+            <p>Plan together, balance the workload and keep every project moving.</p>
+            <button id="heroAddTask" class="gradient-btn">+ Create a task</button>
+            <button data-goto="ai" class="secondary-btn">Explore AI assistant ↗</button>
+          </div>
+          <div class="hero-art">✦</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <small>TOTAL TASKS</small>
+            <h1 id="totalTasks">0</h1>
+            <p>Across your workspace</p>
+          </div>
+          <div class="stat-card">
+            <small>IN PROGRESS</small>
+            <h1 id="progressTasks">0</h1>
+            <p>Moving forward</p>
+          </div>
+          <div class="stat-card">
+            <small>COMPLETED</small>
+            <h1 id="completedTasks">0</h1>
+            <p>Wins so far</p>
+          </div>
+          <div class="stat-card">
+            <small>DEADLINE RISKS</small>
+            <h1 id="riskTasks">0</h1>
+            <p>Need attention</p>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <small>COMMAND CENTRE</small>
+            <h2>Workspace overview</h2>
+            <p>Your project pulse at a glance.</p>
+          </div>
+          <button id="newProjectBtn" class="gradient-btn">+ New project</button>
+        </div>
+
+        <div class="overview-grid">
+          <div class="panel">
+            <small>PERFORMANCE</small>
+            <h3>Overall progress</h3>
+            <div class="progress-circle" id="progressCircle">
+              <strong id="progressPercent">0%</strong>
+            </div>
+          </div>
+
+          <div class="panel">
+            <small>SMART INSIGHT</small>
+            <h3>Deadline watch</h3>
+            <div id="deadlineList"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Recent Projects</h3>
+          <div id="recentProjects" class="project-grid"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Recent Tasks</h3>
+          <div id="recentTasks"></div>
+        </div>
+
+      </section>
+
+      <!-- TASK BOARD -->
+      <section id="boardPage" class="page hidden">
+        <div class="section-heading">
+          <div>
+            <small>ORGANIZE YOUR WORK</small>
+            <h2>Task Board</h2>
+            <p>Manage and track all your tasks.</p>
+          </div>
+          <button id="addTaskBtn" class="gradient-btn">+ Add Task</button>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" id="searchTask" placeholder="Search tasks...">
+          <select id="projectFilter">
+            <option value="all">All projects</option>
+          </select>
+        </div>
+
+        <div class="board-grid">
+          <div class="board-column">
+            <h3>To Do <span id="todoCount">0</span></h3>
+            <div id="todoList"></div>
+          </div>
+
+          <div class="board-column">
+            <h3>In Progress <span id="doingCount">0</span></h3>
+            <div id="doingList"></div>
+          </div>
+
+          <div class="board-column">
+            <h3>Completed <span id="doneCount">0</span></h3>
+            <div id="doneList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projectsPage" class="page hidden">
+        <div class="section-heading">
+          <div>
+            <small>YOUR WORKSPACE</small>
+            <h2>Projects</h2>
+            <p>Create and manage your projects.</p>
+          </div>
+          <button id="projectsAddBtn" class="gradient-btn">+ New Project</button>
+        </div>
+        <div id="allProjects" class="project-grid"></div>
+      </section>
+
+      <!-- AI ASSISTANT -->
+      <section id="aiPage" class="page hidden">
+        <div class="section-heading">
+          <div>
+            <small>SMART PRODUCTIVITY</small>
+            <h2>✧ AI Task Assistant</h2>
+            <p>Turn your ideas into actionable tasks.</p>
+          </div>
+        </div>
+
+        <div class="panel ai-panel">
+          <h3>What are you planning to build?</h3>
+          <textarea id="aiInput" placeholder="Describe your project or idea..."></textarea>
+          <button id="generatePlan" class="gradient-btn">✧ Generate Task Plan</button>
+          <div id="aiResult"></div>
+        </div>
+      </section>
+
+      <!-- TEAM WORKLOAD -->
+      <section id="workloadPage" class="page hidden">
+        <div class="section-heading">
+          <div>
+            <small>TEAM PERFORMANCE</small>
+            <h2>Team Workload</h2>
+            <p>Track task assignments and team progress.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Workload Distribution</h3>
+          <div id="workloadList"></div>
+        </div>
+      </section>
+
+      <!-- DISCUSSION ROOM -->
+      <section id="discussionPage" class="page hidden">
+        <div class="section-heading">
+          <div>
+            <small>TEAM COMMUNICATION</small>
+            <h2>Discussion Room</h2>
+            <p>Share updates and communicate with your team.</p>
+          </div>
+        </div>
+
+        <div class="panel chat-panel">
+          <div id="messages"></div>
+          <form id="messageForm">
+            <input type="text" id="messageInput" placeholder="Write a message..." required>
+            <button type="submit" class="gradient-btn">Send ↑</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ACHIEVEMENTS -->
+      <section id="achievementsPage" class="page hidden">
+        <div class="section-heading">
+          <div>
+            <small>YOUR MILESTONES</small>
+            <h2>Achievements</h2>
+            <p>Celebrate your productivity milestones.</p>
+          </div>
+        </div>
+        <div id="achievementGrid" class="project-grid"></div>
+      </section>
+
+      <!-- ANALYTICS -->
+      <section id="analyticsPage" class="page hidden">
+        <div class="section-heading">
+          <div>
+            <small>WORKSPACE INSIGHTS</small>
+            <h2>Analytics</h2>
+            <p>Understand your productivity and performance.</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <small>TOTAL PROJECTS</small>
+            <h1 id="analyticsProjects">0</h1>
+          </div>
+          <div class="stat-card">
+            <small>COMPLETION RATE</small>
+            <h1 id="analyticsRate">0%</h1>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Task Status Analytics</h3>
+          <div id="analyticsBars"></div>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="profilePage" class="page hidden">
+        <div class="section-heading">
+          <div>
+            <small>ACCOUNT SETTINGS</small>
+            <h2>My Profile</h2>
+            <p>Manage your workspace profile.</p>
+          </div>
+        </div>
+        <div class="panel profile-panel">
+          <label>Name</label>
+          <input id="profileName" type="text">
+          <label>Email</label>
+          <input id="profileEmail" type="email">
+          <button id="saveProfile" class="gradient-btn">Save Profile</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- PROJECT MODAL -->
+<div id="projectModal" class="modal hidden">
+  <div class="modal-content">
+    <button class="close-btn" data-close="projectModal">×</button>
+    <h2>Create New Project</h2>
+    <form id="projectForm">
+      <label>Project Name</label>
+      <input id="projectName" placeholder="Enter project name" required>
+      <label>Description</label>
+      <textarea id="projectDescription" placeholder="Project description"></textarea>
+      <button class="gradient-btn" type="submit">Create Project</button>
+    </form>
+  </div>
+</div>
+
+<!-- TASK MODAL -->
+<div id="taskModal" class="modal hidden">
+  <div class="modal-content">
+    <button class="close-btn" data-close="taskModal">×</button>
+    <h2 id="taskModalTitle">Create a Task</h2>
+
+    <form id="taskForm">
+      <input type="hidden" id="taskId">
+
+      <label>Task Title</label>
+      <input id="taskTitle" placeholder="Enter task title" required>
+
+      <label>Description</label>
+      <textarea id="taskDescription" placeholder="Describe your task"></textarea>
+
+      <label>Project</label>
+      <select id="taskProject" required></select>
+
+      <label>Assign To</label>
+      <input id="taskAssignee" placeholder="Team member name">
+
+      <label>Deadline</label>
+      <input type="date" id="taskDue">
+
+      <label>Status</label>
+      <select id="taskStatus">
+        <option>To Do</option>
+        <option>In Progress</option>
+        <option>Completed</option>
+      </select>
+
+      <button type="submit" class="gradient-btn">Save Task</button>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>
