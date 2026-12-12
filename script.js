@@ -58,3 +58,117 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 });
+
+// ==================================
+// NEXORA NAVIGATION FUNCTIONALITY
+// ==================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  // Sidebar navigation
+  document.querySelectorAll(".nav[data-page]").forEach(button => {
+
+    button.addEventListener("click", function () {
+
+      const page = this.dataset.page;
+
+      document.querySelectorAll(".page").forEach(section => {
+        section.classList.add("hidden");
+      });
+
+      const target = document.getElementById(page + "Page");
+
+      if (target) {
+        target.classList.remove("hidden");
+      }
+
+      document.querySelectorAll(".nav").forEach(nav => {
+        nav.classList.remove("active");
+      });
+
+      this.classList.add("active");
+
+    });
+
+  });
+
+  // Dashboard navigation buttons
+  document.querySelectorAll("[data-goto]").forEach(button => {
+
+    button.addEventListener("click", function () {
+
+      const page = this.dataset.goto;
+
+      document.querySelectorAll(".page").forEach(section => {
+        section.classList.add("hidden");
+      });
+
+      const target = document.getElementById(page + "Page");
+
+      if (target) target.classList.remove("hidden");
+
+      document.querySelectorAll(".nav").forEach(nav => {
+        nav.classList.toggle(
+          "active",
+          nav.dataset.page === page
+        );
+      });
+
+    });
+
+  });
+
+  // Open Task Modal
+  ["addTaskBtn", "heroAddTask"].forEach(id => {
+    const button = document.getElementById(id);
+
+    if (button) {
+      button.addEventListener("click", () => {
+        document.getElementById("taskModal")
+          .classList.remove("hidden");
+      });
+    }
+  });
+
+  // Open Project Modal
+  ["newProjectBtn", "projectsAddBtn"].forEach(id => {
+    const button = document.getElementById(id);
+
+    if (button) {
+      button.addEventListener("click", () => {
+        document.getElementById("projectModal")
+          .classList.remove("hidden");
+      });
+    }
+  });
+
+  // Close Modals
+  document.querySelectorAll("[data-close]").forEach(button => {
+    button.addEventListener("click", function () {
+      document.getElementById(
+        this.dataset.close
+      ).classList.add("hidden");
+    });
+  });
+
+  // Profile Navigation
+  const profileButton = document.getElementById("profileButton");
+
+  if (profileButton) {
+    profileButton.addEventListener("click", () => {
+
+      document.querySelectorAll(".page").forEach(section => {
+        section.classList.add("hidden");
+      });
+
+      document.getElementById("profilePage")
+        .classList.remove("hidden");
+
+      document.querySelectorAll(".nav").forEach(nav => {
+        nav.classList.remove("active");
+      });
+
+    });
+  }
+
+});
